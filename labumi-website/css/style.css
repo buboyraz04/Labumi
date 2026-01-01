@@ -1,0 +1,1015 @@
+/* ===========================
+   L'ABUMI Korean Skincare Website
+   CSS Styles - Korean Aesthetic
+   =========================== */
+
+/* === CSS Variables === */
+:root {
+    --primary-color: #2c3e50;
+    --accent-color: #d4a574;
+    --accent-light: #e8d4c4;
+    --text-color: #333;
+    --text-light: #666;
+    --bg-cream: #faf8f5;
+    --bg-white: #ffffff;
+    --korean-pink: #f8e8f4;
+    --korean-blue: #e8f4f8;
+    --shadow: 0 4px 20px rgba(0,0,0,0.08);
+    --shadow-hover: 0 8px 30px rgba(0,0,0,0.12);
+    --transition: all 0.3s ease;
+    --font-korean: 'Noto Sans KR', sans-serif;
+    --font-english: 'Poppins', sans-serif;
+}
+
+/* === Reset & Base === */
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+html {
+    scroll-behavior: smooth;
+}
+
+body {
+    font-family: var(--font-english);
+    color: var(--text-color);
+    background: var(--bg-cream);
+    line-height: 1.6;
+}
+
+.container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 0 20px;
+}
+
+/* === Typography === */
+h1, h2, h3, h4 {
+    font-weight: 600;
+    line-height: 1.3;
+}
+
+h1 { font-size: 2.5rem; }
+h2 { font-size: 2rem; margin-bottom: 1rem; }
+h3 { font-size: 1.25rem; }
+
+.korean-text {
+    font-family: var(--font-korean);
+}
+
+/* === Navigation === */
+.navbar {
+    position: fixed;
+    top: 0;
+    left: 0;
+    right: 0;
+    background: rgba(255,255,255,0.95);
+    backdrop-filter: blur(10px);
+    z-index: 1000;
+    box-shadow: var(--shadow);
+}
+
+.nav-container {
+    max-width: 1200px;
+    margin: 0 auto;
+    padding: 1rem 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+}
+
+.logo {
+    text-decoration: none;
+    display: flex;
+    flex-direction: column;
+    align-items: flex-start;
+}
+
+.logo-text {
+    font-size: 1.5rem;
+    font-weight: 700;
+    color: var(--primary-color);
+    letter-spacing: 2px;
+}
+
+.logo-korean {
+    font-family: var(--font-korean);
+    font-size: 0.75rem;
+    color: var(--accent-color);
+    letter-spacing: 1px;
+}
+
+.nav-menu {
+    display: flex;
+    list-style: none;
+    gap: 2rem;
+}
+
+.nav-menu a {
+    text-decoration: none;
+    color: var(--text-color);
+    font-weight: 500;
+    font-size: 0.9rem;
+    transition: var(--transition);
+    position: relative;
+}
+
+.nav-menu a:hover,
+.nav-menu a.active {
+    color: var(--accent-color);
+}
+
+.nav-menu a::after {
+    content: '';
+    position: absolute;
+    bottom: -5px;
+    left: 0;
+    width: 0;
+    height: 2px;
+    background: var(--accent-color);
+    transition: var(--transition);
+}
+
+.nav-menu a:hover::after,
+.nav-menu a.active::after {
+    width: 100%;
+}
+
+/* Mobile Nav Toggle */
+.nav-toggle {
+    display: none;
+    flex-direction: column;
+    gap: 5px;
+    background: none;
+    border: none;
+    cursor: pointer;
+    padding: 5px;
+}
+
+.nav-toggle span {
+    width: 25px;
+    height: 2px;
+    background: var(--primary-color);
+    transition: var(--transition);
+}
+
+/* === Buttons === */
+.btn {
+    display: inline-block;
+    padding: 12px 28px;
+    border-radius: 30px;
+    text-decoration: none;
+    font-weight: 500;
+    font-size: 0.95rem;
+    transition: var(--transition);
+    cursor: pointer;
+    border: 2px solid transparent;
+}
+
+.btn-primary {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-primary:hover {
+    background: #1a252f;
+    transform: translateY(-2px);
+    box-shadow: var(--shadow-hover);
+}
+
+.btn-secondary {
+    background: var(--accent-color);
+    color: white;
+}
+
+.btn-secondary:hover {
+    background: #c49564;
+    transform: translateY(-2px);
+}
+
+.btn-outline {
+    background: transparent;
+    border: 2px solid var(--primary-color);
+    color: var(--primary-color);
+}
+
+.btn-outline:hover {
+    background: var(--primary-color);
+    color: white;
+}
+
+.btn-large {
+    padding: 16px 40px;
+    font-size: 1.1rem;
+}
+
+/* === Hero Section === */
+.hero {
+    min-height: 100vh;
+    display: flex;
+    flex-direction: column;
+    justify-content: center;
+    align-items: center;
+    text-align: center;
+    padding: 120px 20px 60px;
+    background: linear-gradient(135deg, var(--bg-cream) 0%, var(--korean-pink) 50%, var(--korean-blue) 100%);
+    position: relative;
+}
+
+.hero-content {
+    max-width: 700px;
+}
+
+.hero-korean {
+    font-family: var(--font-korean);
+    font-size: 1rem;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+    letter-spacing: 2px;
+}
+
+.hero h1 {
+    font-size: 3rem;
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+}
+
+.hero-subtitle {
+    font-size: 1.2rem;
+    color: var(--text-light);
+    margin-bottom: 2rem;
+}
+
+.hero-buttons {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+.hero-badge {
+    position: absolute;
+    bottom: 40px;
+    right: 40px;
+    background: white;
+    padding: 15px 25px;
+    border-radius: 10px;
+    box-shadow: var(--shadow);
+    text-align: center;
+}
+
+.badge-text {
+    display: block;
+    font-weight: 600;
+    color: var(--primary-color);
+}
+
+.badge-korean {
+    font-family: var(--font-korean);
+    font-size: 0.75rem;
+    color: var(--accent-color);
+}
+
+/* === Section Styles === */
+section {
+    padding: 80px 0;
+}
+
+.section-intro {
+    color: var(--text-light);
+    font-size: 1.1rem;
+    max-width: 600px;
+    margin: 0 auto 3rem;
+    text-align: center;
+}
+
+/* === Trust Section === */
+.trust-section {
+    background: white;
+    text-align: center;
+}
+
+.trust-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+}
+
+.trust-card {
+    padding: 2rem;
+    background: var(--bg-cream);
+    border-radius: 15px;
+    transition: var(--transition);
+}
+
+.trust-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow);
+}
+
+.trust-icon {
+    font-size: 2.5rem;
+    margin-bottom: 1rem;
+}
+
+.trust-card h3 {
+    margin-bottom: 0.5rem;
+    color: var(--primary-color);
+}
+
+.trust-card p {
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+/* === Products Section === */
+.products-preview {
+    text-align: center;
+}
+
+.products-grid {
+    display: grid;
+    grid-template-columns: repeat(4, 1fr);
+    gap: 2rem;
+    margin-bottom: 3rem;
+}
+
+.product-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.product-card:hover {
+    transform: translateY(-10px);
+    box-shadow: var(--shadow-hover);
+}
+
+.product-image {
+    height: 200px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+}
+
+.product-card h3 {
+    padding: 1rem 1rem 0.25rem;
+    color: var(--primary-color);
+}
+
+.product-korean {
+    font-family: var(--font-korean);
+    font-size: 0.8rem;
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+}
+
+.product-desc {
+    padding: 0 1rem 1.5rem;
+    color: var(--text-light);
+    font-size: 0.9rem;
+}
+
+.products-cta {
+    display: flex;
+    gap: 1rem;
+    justify-content: center;
+    flex-wrap: wrap;
+}
+
+/* === CTA Section === */
+.cta-section {
+    background: linear-gradient(135deg, var(--primary-color), #1a252f);
+    color: white;
+    text-align: center;
+}
+
+.cta-section h2 {
+    color: white;
+}
+
+.cta-section p {
+    opacity: 0.9;
+    margin-bottom: 2rem;
+}
+
+/* === Footer === */
+.footer {
+    background: var(--primary-color);
+    color: white;
+    padding: 60px 0 30px;
+}
+
+.footer-grid {
+    display: grid;
+    grid-template-columns: 2fr 1fr 1fr;
+    gap: 3rem;
+    margin-bottom: 3rem;
+}
+
+.footer-brand .logo-text {
+    color: white;
+    font-size: 1.8rem;
+}
+
+.footer-brand .logo-korean {
+    color: var(--accent-light);
+}
+
+.footer-brand p {
+    margin-top: 0.5rem;
+    opacity: 0.8;
+}
+
+.footer h4 {
+    margin-bottom: 1rem;
+    color: var(--accent-light);
+}
+
+.footer ul {
+    list-style: none;
+}
+
+.footer ul li {
+    margin-bottom: 0.5rem;
+}
+
+.footer a {
+    color: white;
+    text-decoration: none;
+    opacity: 0.8;
+    transition: var(--transition);
+}
+
+.footer a:hover {
+    opacity: 1;
+    color: var(--accent-light);
+}
+
+.footer-bottom {
+    border-top: 1px solid rgba(255,255,255,0.1);
+    padding-top: 2rem;
+    text-align: center;
+    opacity: 0.7;
+    font-size: 0.9rem;
+}
+
+/* === Page Headers === */
+.page-header {
+    padding: 140px 20px 60px;
+    text-align: center;
+    background: linear-gradient(135deg, var(--bg-cream), var(--korean-pink));
+}
+
+.page-header h1 {
+    color: var(--primary-color);
+    margin-bottom: 0.5rem;
+}
+
+.page-header .korean-subtitle {
+    font-family: var(--font-korean);
+    color: var(--accent-color);
+}
+
+/* === Products Page === */
+.products-page {
+    padding: 40px 0 80px;
+}
+
+.products-full-grid {
+    display: grid;
+    grid-template-columns: repeat(2, 1fr);
+    gap: 3rem;
+}
+
+.product-full-card {
+    background: white;
+    border-radius: 20px;
+    overflow: hidden;
+    box-shadow: var(--shadow);
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+}
+
+.product-full-image {
+    height: 100%;
+    min-height: 300px;
+}
+
+.product-full-content {
+    padding: 2rem;
+}
+
+.product-full-content h2 {
+    font-size: 1.5rem;
+    margin-bottom: 0.5rem;
+}
+
+.product-size {
+    color: var(--text-light);
+    font-size: 0.9rem;
+    margin-bottom: 1rem;
+}
+
+.product-badge {
+    display: inline-block;
+    background: var(--accent-light);
+    color: var(--primary-color);
+    padding: 5px 15px;
+    border-radius: 20px;
+    font-size: 0.8rem;
+    font-weight: 500;
+    margin-bottom: 1rem;
+}
+
+.product-benefits {
+    list-style: none;
+    margin-bottom: 1.5rem;
+}
+
+.product-benefits li {
+    padding: 0.5rem 0;
+    padding-left: 1.5rem;
+    position: relative;
+}
+
+.product-benefits li::before {
+    content: '✓';
+    position: absolute;
+    left: 0;
+    color: var(--accent-color);
+    font-weight: bold;
+}
+
+.product-ingredient {
+    background: var(--bg-cream);
+    padding: 1rem;
+    border-radius: 10px;
+    margin-bottom: 1.5rem;
+}
+
+.product-ingredient strong {
+    color: var(--primary-color);
+}
+
+/* === Quiz Page === */
+.quiz-container {
+    max-width: 700px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+}
+
+.quiz-card {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    box-shadow: var(--shadow);
+}
+
+.quiz-progress {
+    display: flex;
+    gap: 0.5rem;
+    margin-bottom: 2rem;
+}
+
+.progress-step {
+    flex: 1;
+    height: 4px;
+    background: #eee;
+    border-radius: 2px;
+}
+
+.progress-step.active {
+    background: var(--accent-color);
+}
+
+.quiz-question {
+    display: none;
+}
+
+.quiz-question.active {
+    display: block;
+}
+
+.quiz-question h2 {
+    margin-bottom: 1.5rem;
+    text-align: center;
+}
+
+.quiz-options {
+    display: flex;
+    flex-direction: column;
+    gap: 1rem;
+}
+
+.quiz-option {
+    padding: 1.25rem 1.5rem;
+    border: 2px solid #eee;
+    border-radius: 12px;
+    cursor: pointer;
+    transition: var(--transition);
+    text-align: left;
+}
+
+.quiz-option:hover {
+    border-color: var(--accent-color);
+    background: var(--bg-cream);
+}
+
+.quiz-option.selected {
+    border-color: var(--accent-color);
+    background: var(--accent-light);
+}
+
+.quiz-option h4 {
+    margin-bottom: 0.25rem;
+}
+
+.quiz-option p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+.quiz-nav {
+    display: flex;
+    justify-content: space-between;
+    margin-top: 2rem;
+}
+
+/* Quiz Results */
+.quiz-results {
+    display: none;
+    text-align: center;
+}
+
+.quiz-results.active {
+    display: block;
+}
+
+.results-header {
+    margin-bottom: 2rem;
+}
+
+.results-header h2 {
+    color: var(--primary-color);
+}
+
+.recommended-products {
+    display: flex;
+    flex-direction: column;
+    gap: 1.5rem;
+    margin-bottom: 2rem;
+}
+
+.recommended-card {
+    display: flex;
+    gap: 1.5rem;
+    background: var(--bg-cream);
+    border-radius: 15px;
+    padding: 1.5rem;
+    text-align: left;
+}
+
+.recommended-image {
+    width: 100px;
+    height: 100px;
+    border-radius: 10px;
+    flex-shrink: 0;
+}
+
+.recommended-info h3 {
+    margin-bottom: 0.5rem;
+}
+
+.recommended-info p {
+    font-size: 0.9rem;
+    color: var(--text-light);
+}
+
+/* === FAQ Page === */
+.faq-container {
+    max-width: 800px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+}
+
+.faq-category {
+    margin-bottom: 3rem;
+}
+
+.faq-category h2 {
+    font-size: 1.3rem;
+    color: var(--accent-color);
+    margin-bottom: 1rem;
+    padding-bottom: 0.5rem;
+    border-bottom: 2px solid var(--accent-light);
+}
+
+.faq-item {
+    background: white;
+    border-radius: 10px;
+    margin-bottom: 1rem;
+    box-shadow: var(--shadow);
+    overflow: hidden;
+}
+
+.faq-question {
+    padding: 1.25rem 1.5rem;
+    cursor: pointer;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    font-weight: 500;
+}
+
+.faq-question::after {
+    content: '+';
+    font-size: 1.5rem;
+    color: var(--accent-color);
+    transition: var(--transition);
+}
+
+.faq-item.active .faq-question::after {
+    transform: rotate(45deg);
+}
+
+.faq-answer {
+    padding: 0 1.5rem;
+    max-height: 0;
+    overflow: hidden;
+    transition: var(--transition);
+}
+
+.faq-item.active .faq-answer {
+    padding: 0 1.5rem 1.5rem;
+    max-height: 500px;
+}
+
+.faq-answer p {
+    color: var(--text-light);
+    line-height: 1.8;
+}
+
+.faq-answer a {
+    color: var(--accent-color);
+    font-weight: 500;
+}
+
+/* === Where to Buy Page === */
+.buy-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+}
+
+.marketplace-section {
+    text-align: center;
+    margin-bottom: 4rem;
+}
+
+.marketplace-grid {
+    display: grid;
+    grid-template-columns: repeat(3, 1fr);
+    gap: 1.5rem;
+    margin-top: 2rem;
+}
+
+.marketplace-card {
+    background: white;
+    border-radius: 15px;
+    padding: 2rem;
+    box-shadow: var(--shadow);
+    transition: var(--transition);
+}
+
+.marketplace-card:hover {
+    transform: translateY(-5px);
+    box-shadow: var(--shadow-hover);
+}
+
+.marketplace-logo {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+.marketplace-card h3 {
+    margin-bottom: 1rem;
+}
+
+.warning-section {
+    background: #fff3cd;
+    border: 1px solid #ffc107;
+    border-radius: 15px;
+    padding: 2rem;
+    margin-bottom: 4rem;
+    text-align: center;
+}
+
+.warning-icon {
+    font-size: 2rem;
+    margin-bottom: 1rem;
+}
+
+/* Report Form */
+.report-section {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    box-shadow: var(--shadow);
+}
+
+.report-section h2 {
+    text-align: center;
+    margin-bottom: 2rem;
+}
+
+/* === About Page === */
+.about-container {
+    max-width: 900px;
+    margin: 0 auto;
+    padding: 40px 20px 80px;
+}
+
+.about-section {
+    background: white;
+    border-radius: 20px;
+    padding: 3rem;
+    margin-bottom: 2rem;
+    box-shadow: var(--shadow);
+}
+
+.about-section h2 {
+    margin-bottom: 1.5rem;
+    color: var(--primary-color);
+}
+
+.company-info {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 2rem;
+}
+
+.info-item {
+    padding: 1rem;
+    background: var(--bg-cream);
+    border-radius: 10px;
+}
+
+.info-item strong {
+    display: block;
+    color: var(--accent-color);
+    margin-bottom: 0.5rem;
+}
+
+.certificate-placeholder {
+    text-align: center;
+    padding: 3rem;
+    background: var(--bg-cream);
+    border-radius: 15px;
+    border: 2px dashed var(--accent-color);
+}
+
+.certificate-placeholder .icon {
+    font-size: 3rem;
+    margin-bottom: 1rem;
+}
+
+/* === Forms === */
+.form-group {
+    margin-bottom: 1.5rem;
+}
+
+.form-group label {
+    display: block;
+    margin-bottom: 0.5rem;
+    font-weight: 500;
+}
+
+.form-group input,
+.form-group select,
+.form-group textarea {
+    width: 100%;
+    padding: 12px 16px;
+    border: 2px solid #eee;
+    border-radius: 10px;
+    font-size: 1rem;
+    transition: var(--transition);
+    font-family: inherit;
+}
+
+.form-group input:focus,
+.form-group select:focus,
+.form-group textarea:focus {
+    outline: none;
+    border-color: var(--accent-color);
+}
+
+.form-group textarea {
+    min-height: 120px;
+    resize: vertical;
+}
+
+.form-submit {
+    text-align: center;
+}
+
+.form-success {
+    display: none;
+    text-align: center;
+    padding: 2rem;
+    background: #d4edda;
+    border-radius: 15px;
+    color: #155724;
+}
+
+.form-success.show {
+    display: block;
+}
+
+/* === Mobile Responsiveness === */
+@media (max-width: 992px) {
+    .trust-grid,
+    .products-grid {
+        grid-template-columns: repeat(2, 1fr);
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr 1fr;
+    }
+    
+    .products-full-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .product-full-card {
+        grid-template-columns: 1fr;
+    }
+    
+    .marketplace-grid {
+        grid-template-columns: 1fr;
+    }
+}
+
+@media (max-width: 768px) {
+    .nav-toggle {
+        display: flex;
+    }
+    
+    .nav-menu {
+        position: fixed;
+        top: 70px;
+        left: 0;
+        right: 0;
+        background: white;
+        flex-direction: column;
+        padding: 2rem;
+        gap: 1rem;
+        transform: translateX(-100%);
+        transition: var(--transition);
+        box-shadow: var(--shadow);
+    }
+    
+    .nav-menu.active {
+        transform: translateX(0);
+    }
+    
+    .hero h1 {
+        font-size: 2rem;
+    }
+    
+    .hero-badge {
+        position: static;
+        margin-top: 2rem;
+    }
+    
+    .trust-grid,
+    .products-grid {
+        grid-template-columns: 1fr;
+    }
+    
+    .footer-grid {
+        grid-template-columns: 1fr;
+        text-align: center;
+    }
+    
+    .company-info {
+        grid-template-columns: 1fr;
+    }
+    
+    section {
+        padding: 60px 0;
+    }
+    
+    h1 { font-size: 2rem; }
+    h2 { font-size: 1.5rem; }
+    
+    .quiz-card,
+    .about-section,
+    .report-section {
+        padding: 2rem 1.5rem;
+    }
+}
