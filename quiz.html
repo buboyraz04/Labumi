@@ -1,0 +1,172 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <meta name="description"
+        content="Find your perfect LABUMI skincare routine with our quick 3-question quiz. Personalized Korean skincare recommendations.">
+    <title>Find Your Match | LABUMI Philippines</title>
+    <link rel="stylesheet" href="css/style.css">
+    <link
+        href="https://fonts.googleapis.com/css2?family=Noto+Sans+KR:wght@300;400;500;700&family=Poppins:wght@300;400;500;600;700&display=swap"
+        rel="stylesheet">
+</head>
+
+<body>
+    <!-- Navigation -->
+    <nav class="navbar">
+        <div class="nav-container">
+            <a href="index.html" class="logo">
+                <span class="logo-text">L'ABUMI</span>
+                <span class="logo-korean">라부미</span>
+            </a>
+            <button class="nav-toggle" aria-label="Toggle navigation">
+                <span></span><span></span><span></span>
+            </button>
+            <ul class="nav-menu">
+                <li><a href="index.html">Home</a></li>
+                <li><a href="products.html">Products</a></li>
+                <li><a href="quiz.html" class="active">Find Your Match</a></li>
+                <li><a href="where-to-buy.html">Where to Buy</a></li>
+                <li><a href="faq.html">FAQ</a></li>
+                <li><a href="about.html">About</a></li>
+            </ul>
+        </div>
+    </nav>
+
+    <!-- Page Header -->
+    <section class="page-header">
+        <h1>Find Your L'ABUMI Match</h1>
+        <p class="korean-subtitle">나에게 맞는 라부미 찾기</p>
+        <p>Answer 3 quick questions for personalized recommendations</p>
+    </section>
+
+    <!-- Quiz Section -->
+    <section class="quiz-container">
+        <div class="quiz-card">
+            <!-- Progress Bar -->
+            <div class="quiz-progress">
+                <div class="progress-step active"></div>
+                <div class="progress-step"></div>
+                <div class="progress-step"></div>
+            </div>
+
+            <div id="quiz-questions">
+                <!-- Question 1 -->
+                <div class="quiz-question active" data-question="0">
+                    <h2>What's your main skin concern?</h2>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(0, 'dryness')">
+                            <h4>💧 Dryness & Dehydration</h4>
+                            <p>Skin feels tight, flaky, or lacks moisture</p>
+                        </div>
+                        <div class="quiz-option" onclick="selectOption(0, 'dullness')">
+                            <h4>✨ Dullness & Lack of Radiance</h4>
+                            <p>Skin looks tired, uneven, or lacks glow</p>
+                        </div>
+                        <div class="quiz-option" onclick="selectOption(0, 'lines')">
+                            <h4>🌸 Fine Lines & Aging</h4>
+                            <p>Visible lines, wrinkles, or loss of firmness</p>
+                        </div>
+                        <div class="quiz-option" onclick="selectOption(0, 'tone')">
+                            <h4>🎨 Uneven Skin Tone</h4>
+                            <p>Dark spots, discoloration, or blotchy appearance</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 2 -->
+                <div class="quiz-question" data-question="1">
+                    <h2>What's your skin type?</h2>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(1, 'oily')">
+                            <h4>💦 Oily</h4>
+                            <p>Shiny, prone to enlarged pores and breakouts</p>
+                        </div>
+                        <div class="quiz-option" onclick="selectOption(1, 'dry')">
+                            <h4>🏜️ Dry</h4>
+                            <p>Tight, rough, sometimes flaky</p>
+                        </div>
+                        <div class="quiz-option" onclick="selectOption(1, 'combination')">
+                            <h4>⚖️ Combination</h4>
+                            <p>Oily T-zone, dry cheeks</p>
+                        </div>
+                        <div class="quiz-option" onclick="selectOption(1, 'sensitive')">
+                            <h4>🌿 Sensitive</h4>
+                            <p>Easily irritated, reactive to products</p>
+                        </div>
+                    </div>
+                </div>
+
+                <!-- Question 3 -->
+                <div class="quiz-question" data-question="2">
+                    <h2>What's your preferred skincare routine?</h2>
+                    <div class="quiz-options">
+                        <div class="quiz-option" onclick="selectOption(2, 'simple')">
+                            <h4>⚡ Simple (1-2 products)</h4>
+                            <p>Quick and easy, minimal steps for busy lifestyle</p>
+                        </div>
+                        <div class="quiz-option" onclick="selectOption(2, 'complete')">
+                            <h4>💎 Complete (3-4 products)</h4>
+                            <p>Full routine for maximum results</p>
+                        </div>
+                    </div>
+                </div>
+            </div>
+
+            <!-- Quiz Results -->
+            <div id="quiz-results" class="quiz-results">
+                <div class="results-header">
+                    <h2>✨ Your Perfect L'ABUMI Routine</h2>
+                    <p id="recommendation-reason">Based on your answers, here's what we recommend:</p>
+                </div>
+
+                <div id="recommended-products" class="recommended-products">
+                    <!-- Products will be inserted by JavaScript -->
+                </div>
+
+                <div style="margin-top: 2rem;">
+                    <a href="where-to-buy.html" class="btn btn-primary btn-large">Shop Your Routine →</a>
+                    <button onclick="restartQuiz()" class="btn btn-outline" style="margin-left: 1rem;">Retake
+                        Quiz</button>
+                </div>
+            </div>
+        </div>
+    </section>
+
+    <!-- Footer -->
+    <footer class="footer">
+        <div class="container">
+            <div class="footer-grid">
+                <div class="footer-brand">
+                    <span class="logo-text">L'ABUMI</span>
+                    <span class="logo-korean">라부미</span>
+                    <p>Pure Radiance, Gently Unveiled</p>
+                </div>
+                <div class="footer-links">
+                    <h4>Quick Links</h4>
+                    <ul>
+                        <li><a href="products.html">Products</a></li>
+                        <li><a href="quiz.html">Find Your Match</a></li>
+                        <li><a href="where-to-buy.html">Where to Buy</a></li>
+                        <li><a href="faq.html">FAQ</a></li>
+                    </ul>
+                </div>
+                <div class="footer-contact">
+                    <h4>Contact</h4>
+                    <p>Official Philippine Distributor</p>
+                    <p>WEAVING Inc.</p>
+                    <a href="about.html">Learn More →</a>
+                </div>
+            </div>
+            <div class="footer-bottom">
+                <p>© 2026 L'ABUMI Philippines. Official Distributor. All rights reserved.</p>
+            </div>
+        </div>
+    </footer>
+
+    <script src="js/main.js"></script>
+</body>
+
+</html>
